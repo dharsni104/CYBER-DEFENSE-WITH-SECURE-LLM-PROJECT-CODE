@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure-LLM Pro: Real-Time AI Red-Team vs Blue-Team Cybersecurity Training Simulator">
+    <title>Secure-LLM Pro | AI Red-Team vs Blue-Team Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="grid-overlay"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="scanline"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4L4 12v16l16 8 16-8V12L20 4z" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+                        <path d="M20 10l-10 5v10l10 5 10-5V15L20 10z" fill="url(#logoGrad)" opacity="0.3"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#logoGrad)"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="4" y1="4" x2="36" y2="36">
+                                <stop offset="0%" stop-color="#00f0ff"/>
+                                <stop offset="100%" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Secure-LLM <span class="glow-text">Pro</span></h1>
+                    <p class="tagline">AI Red-Team vs Blue-Team Simulator</p>
+                </div>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="status-bar">
+                <div class="status-item" id="status-backend">
+                    <div class="status-dot"></div>
+                    <span>Backend</span>
+                </div>
+                <div class="status-item" id="status-victim">
+                    <div class="status-dot"></div>
+                    <span>Victim</span>
+                </div>
+                <div class="status-item" id="status-llm">
+                    <div class="status-dot"></div>
+                    <span>Ollama</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="session-info">
+                <span class="session-label">Session</span>
+                <span class="session-id" id="session-id">---</span>
+            </div>
+            <button class="btn btn-outline" id="btn-reset" title="Reset Session">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                Reset
+            </button>
+            <button class="btn btn-primary" id="btn-export" title="Export PDF Report">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Export PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    History
+                </h3>
+                <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle Sidebar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Sidebar Tabs -->
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-tab="attacks">Attacks</button>
+                <button class="sidebar-tab" data-tab="logs">Logs</button>
+                <button class="sidebar-tab" data-tab="risks">Risks</button>
+                <button class="sidebar-tab" data-tab="commands">Commands</button>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="sidebar-panel active" id="panel-attacks">
+                    <div class="empty-state" id="attacks-empty">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <p>No attacks yet</p>
+                        <span>Start simulation to see attack history</span>
+                    </div>
+                    <div class="history-list" id="attacks-list"></div>
+                </div>
+                <div class="sidebar-panel" id="panel-logs">
+                    <div class="history-list" id="logs-list"></div>
+                </div>
+                <div class="sidebar-panel" id="panel-risks">
+                    <div class="history-list" id="risks-list"></div>
+                </div>
+                <div class="sidebar-panel" id="panel-commands">
+                    <div class="history-list" id="commands-list"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Top: Score Dashboard -->
+            <section class="score-dashboard" id="score-dashboard">
+                <div class="score-card red-card">
+                    <div class="score-card-header">
+                        <div class="score-icon red-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div>
+                        <span class="score-label">Red Team Risk</span>
+                    </div>
+                    <div class="score-value" id="red-score">0.0</div>
+                    <div class="score-bar">
+                        <div class="score-bar-fill red-fill" id="red-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="score-desc">Attack Strength</span>
+                </div>
+
+                <div class="score-card blue-card">
+                    <div class="score-card-header">
+                        <div class="score-icon blue-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <span class="score-label">Blue Team Defense</span>
+                    </div>
+                    <div class="score-value" id="blue-score">0.0</div>
+                    <div class="score-bar">
+                        <div class="score-bar-fill blue-fill" id="blue-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="score-desc">Defense Effectiveness</span>
+                </div>
+
+                <div class="score-card llm-card">
+                    <div class="score-card-header">
+                        <div class="score-icon llm-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22"/><path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.58 3.25 3.93"/><circle cx="12" cy="14" r="1"/></svg>
+                        </div>
+                        <span class="score-label">LLM Analysis</span>
+                    </div>
+                    <div class="score-value" id="llm-score">0.0</div>
+                    <div class="score-bar">
+                        <div class="score-bar-fill llm-fill" id="llm-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="score-desc">AI Explanation Quality</span>
+                </div>
+
+                <div class="score-card progress-card">
+                    <div class="score-card-header">
+                        <div class="score-icon progress-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <span class="score-label">Simulation</span>
+                    </div>
+                    <div class="score-value" id="progress-text">0 / 4</div>
+                    <div class="score-bar">
+                        <div class="score-bar-fill progress-fill" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="score-desc">Steps Completed</span>
+                </div>
+            </section>
+
+            <!-- Middle Panels -->
+            <div class="panels-grid">
+                <!-- Red Team Panel -->
+                <section class="panel red-panel" id="red-panel">
+                    <div class="panel-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                            Red Team — Attack Console
+                        </h2>
+                        <button class="btn btn-danger btn-sm" id="btn-next-step">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Execute Next Attack
+                        </button>
+                    </div>
+                    <div class="panel-body" id="red-content">
+                        <div class="scenario-overview" id="scenario-overview">
+                            <div class="loading-spinner">
+                                <div class="spinner"></div>
+                                <p>Loading scenario...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Blue Team Panel -->
+                <section class="panel blue-panel" id="blue-panel">
+                    <div class="panel-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            Blue Team — Defense Logs
+                        </h2>
+                        <div class="log-filter">
+                            <select id="log-filter-select">
+                                <option value="all">All Logs</option>
+                                <option value="RED-TEAM">Red Team</option>
+                                <option value="BLUE-TEAM">Blue Team</option>
+                                <option value="LLM">LLM</option>
+                                <option value="SYSTEM">System</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-body log-container" id="blue-content">
+                        <div class="empty-state">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                            <p>Monitoring Active</p>
+                            <span>Logs will appear here during simulation</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- LLM & Chat Panels -->
+            <div class="panels-grid">
+                <!-- LLM Explanation Panel -->
+                <section class="panel llm-panel" id="llm-panel">
+                    <div class="panel-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            AI Analysis & Explanations
+                        </h2>
+                        <div class="panel-actions">
+                            <button class="btn btn-sm btn-glass" id="btn-tutorial" title="Open Tutorial Mode">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                Tutorial Mode
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-body" id="llm-content">
+                        <div class="empty-state">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <p>AI Analysis Ready</p>
+                            <span>Run attack steps to see AI-powered explanations</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chat Panel -->
+                <section class="panel chat-panel" id="chat-panel">
+                    <div class="panel-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Chat Assistant
+                        </h2>
+                    </div>
+                    <div class="panel-body chat-messages" id="chat-messages">
+                        <div class="chat-message assistant">
+                            <div class="chat-avatar">AI</div>
+                            <div class="chat-bubble">
+                                <p>Welcome to <strong>Secure-LLM Pro</strong>! I'm your cybersecurity training assistant.</p>
+                                <p>You can ask me questions like:</p>
+                                <ul>
+                                    <li>"What is SQL Injection?"</li>
+                                    <li>"How to prevent brute force attacks?"</li>
+                                    <li>"Explain the current attack scenario"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Ask about cybersecurity concepts..." autocomplete="off">
+                        <button class="btn btn-primary btn-sm" id="btn-send-chat">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div class="modal-overlay" id="tutorial-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    AI Tutorial Mode
+                </h2>
+                <button class="modal-close" id="close-tutorial">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-subtitle">Select a cybersecurity topic to learn about:</p>
+                <div class="tutorial-topics">
+                    <button class="topic-btn" data-topic="SQL Injection">
+                        <span class="topic-icon">💉</span>
+                        <span>SQL Injection</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Brute Force Attacks">
+                        <span class="topic-icon">🔨</span>
+                        <span>Brute Force</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Cross-Site Scripting (XSS)">
+                        <span class="topic-icon">🌐</span>
+                        <span>XSS Attacks</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Reconnaissance and Information Gathering">
+                        <span class="topic-icon">🔍</span>
+                        <span>Reconnaissance</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Data Exfiltration and Prevention">
+                        <span class="topic-icon">📤</span>
+                        <span>Data Exfiltration</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Network Security Fundamentals">
+                        <span class="topic-icon">🛡️</span>
+                        <span>Network Security</span>
+                    </button>
+                </div>
+                <div class="tutorial-content" id="tutorial-content">
+                    <div class="empty-state">
+                        <p>Select a topic above to begin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
